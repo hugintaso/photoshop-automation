@@ -1,0 +1,7 @@
+issue,source_id,group,status,number,title,subtitle,price,time
+12,wide,Studio A,active,P-001,"Sky, wide",Blue rectangle,1200,12
+12,old-tall,Studio A,unavailable,P-003,Not included,,800,8
+12,tall,Studio A,active,P-002,Tall coral,Portrait sample,800,8
+10,square,Studio B,active,P-004,Square lime,,900,9
+8,older,Studio B,unavailable,P-005,Older stock,,500,5
+6,archived,Studio B,active,P-006,Not eligible,,500,5

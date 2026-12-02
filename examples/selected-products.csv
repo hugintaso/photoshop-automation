@@ -1,0 +1,5 @@
+include,page,source_id,number,title,subtitle,price,time,variant
+TRUE,2,wide,P-001,"Sky, wide",Blue rectangle,1200,12,-wide
+TRUE,2,tall,P-002,Tall coral,Portrait sample,800,8,-wide
+FALSE,2,square,P-003,Not included,,800,8,-wide
+TRUE,3,square,P-004,Square lime,,900,9,-square

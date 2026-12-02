@@ -1,0 +1,72 @@
+/* Small ES3 helpers shared by the Photoshop scripts. */
+function catalogParseCsv(text) {
+    text = String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var rows = [], row = [], field = '', state = 0;
+    for (var i = 0; i <= text.length; i++) {
+        var c = i === text.length ? '\n' : text.charAt(i);
+        if (state === 1) {
+            if (c === '"' && text.charAt(i + 1) === '"') { field += '"'; i++; }
+            else if (c === '"') state = 2;
+            else field += c;
+        } else if (c === ',' || c === '\n') {
+            row.push(field); field = ''; state = 0;
+            if (c === '\n') {
+                if (row.length > 1 || row[0] !== '') rows.push(row);
+                row = [];
+            }
+        } else if (c === '"' && state === 0 && field === '') {
+            state = 1;
+        } else if (state === 2 || c === '"') {
+            throw new Error('Invalid CSV quoting.');
+        } else field += c;
+    }
+    if (state === 1) throw new Error('Unclosed CSV quote.');
+    return rows;
+}
+function catalogLayout(rows) {
+    if (!rows.length || rows[0].join(',') !== 'slot,number,title,subtitle,price,time,image' || rows.length < 2) {
+        throw new Error('Use a page CSV exported from the sample sheet.');
+    }
+    var seen = {}, layout = [];
+    for (var i = 1; i < rows.length; i++) {
+        var r = rows[i];
+        if (r.length !== 7 || !/^[1-9][0-9]?$/.test(r[0]) ||
+            seen[r[0]] || !r[1] || !r[2] ||
+            !/^product[1-9][0-9]?\.(png|jpe?g)$/i.test(r[6])) {
+            throw new Error('Invalid or duplicate slot at CSV row ' + (i + 1));
+        }
+        seen[r[0]] = true;
+        layout.push({slot: Number(r[0]), number:r[1], title:r[2], subtitle:r[3], price:r[4], time:r[5], image:r[6]});
+    }
+    return layout;
+}
+function catalogRead(file) {
+    file.encoding = 'UTF-8';
+    if (!file.open('r')) throw new Error('Cannot read CSV.');
+    try { return file.read(); } finally { file.close(); }
+}
+function catalogPortableStem(stem) {
+    stem = stem.replace(/[－０-９Ａ-Ｚ＿ａ-ｚ]/g, function (ch) {
+        return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+    });
+    if (!/^[A-Za-z0-9_-]+$/.test(stem) || /^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])$/i.test(stem)) {
+        throw new Error('Use a portable image filename.');
+    }
+    return stem;
+}
+function catalogImagePlan(width, height, mode, outputWidth, percent) {
+    if (!isFinite(width) || !isFinite(height) || width < 1 || height < 1) throw new Error('Invalid dimensions.');
+    if (mode === 'jpeg') return [{tag:'',width:width,left:0,right:width,bottom:height}];
+    if (mode !== 'resize' && mode !== 'crop-right' && mode !== 'both') throw new Error('Unknown processing mode.');
+    if (!isFinite(outputWidth) || outputWidth < 1 || outputWidth > 30000 || Math.floor(outputWidth) !== outputWidth) {
+        throw new Error('Invalid output width.');
+    }
+    var full = {tag:mode === 'both' ? '-main' : '',width:outputWidth,left:0,right:width,bottom:height};
+    if (mode === 'resize') return [full];
+    if (!isFinite(percent) || percent <= 0 || percent >= 100) throw new Error('Invalid crop percentage.');
+    var crop = {tag:mode === 'both' ? '-right' : '',
+        width:mode === 'both' ? Math.max(1,Math.floor(outputWidth*percent/100)) : outputWidth,
+        left:width-Math.max(1,Math.floor(width*percent/100)), right:width,bottom:height};
+    return mode === 'both' ? [full,crop] : [crop];
+}
+if (typeof module !== 'undefined') module.exports = {parse:catalogParseCsv,layout:catalogLayout,plan:catalogImagePlan,portableStem:catalogPortableStem};

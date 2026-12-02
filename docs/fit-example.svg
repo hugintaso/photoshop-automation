@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="275" viewBox="0 0 840 275" role="img" aria-labelledby="t d">
+<title id="t">画像の一括整形</title><desc id="d">横長、縦長、正方形の入力画像が、縦横比を保ったまま同じ正方形の中央に収まる模式図</desc>
+<rect width="840" height="275" rx="20" fill="#f8f6ef"/>
+<g font-family="sans-serif" fill="#26251f">
+<text x="25" y="42" font-size="24" font-weight="bold">処理前：大きさの異なる素材</text><text x="460" y="42" font-size="24" font-weight="bold">処理後：同じ枠に中央配置</text>
+<text x="420" y="139" font-size="35" text-anchor="middle">→</text>
+<text x="25" y="238" font-size="17">見本は架空の素材による模式図です。Photoshopの実機出力ではありません。</text>
+</g>
+<g transform="translate(27 78)">
+<rect x="0" y="31" width="112" height="63" rx="3" fill="#489982"/><rect x="141" y="0" width="69" height="115" rx="3" fill="#9475ad"/><rect x="244" y="18" width="85" height="85" rx="3" fill="#c18d54"/>
+</g>
+<g transform="translate(462 87)">
+<g fill="#ffffff" stroke="#9b9380">
+<rect x="0" y="0" width="107" height="107" rx="5"/><rect x="117" y="0" width="107" height="107" rx="5"/><rect x="234" y="0" width="107" height="107" rx="5"/>
+</g>
+<rect x="1" y="24" width="105" height="59" rx="2" fill="#489982"/><rect x="139" y="1" width="63" height="105" rx="2" fill="#9475ad"/><rect x="245" y="11" width="85" height="85" rx="2" fill="#c18d54"/>
+</g></svg>
