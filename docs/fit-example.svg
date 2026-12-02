@@ -4,7 +4,7 @@
 <g font-family="sans-serif" fill="#26251f">
 <text x="25" y="42" font-size="24" font-weight="bold">処理前：大きさの異なる素材</text><text x="460" y="42" font-size="24" font-weight="bold">処理後：同じ枠に中央配置</text>
 <text x="420" y="139" font-size="35" text-anchor="middle">→</text>
-<text x="25" y="238" font-size="17">見本は架空の素材による模式図です。Photoshopの実機出力ではありません。</text>
+<text x="25" y="238" font-size="17">画像配置処理の模式図（実機出力ではありません）</text>
 </g>
 <g transform="translate(27 78)">
 <rect x="0" y="31" width="112" height="63" rx="3" fill="#489982"/><rect x="141" y="0" width="69" height="115" rx="3" fill="#9475ad"/><rect x="244" y="18" width="85" height="85" rx="3" fill="#c18d54"/>

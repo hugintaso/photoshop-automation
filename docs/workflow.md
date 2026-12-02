@@ -4,7 +4,7 @@
 
 架空のカタログを題材に、候補の選定、空き枠の補充、利用不可の候補の差し替えを試せます。対象号、採用可能な他の号、枠数、グループ、画像ファイル名の接尾辞はサンプル入力から変更できます。
 
-1. 新規のGoogleスプレッドシートを用意し、下のCSVを別々のタブのA1から読み込みます。実データではなく付属のサンプルで試します。
+1. 新規のGoogleスプレッドシートを用意し、付属のCSVをそれぞれ別のタブのA1から読み込みます。
    - `Products`: [商品一覧](../examples/planning-products.csv)
    - `Pages`: [ページ番号・掲載数・グループ（任意）・画像種別](../examples/planning-pages.csv)
    - `Placements`（省略可）: [既存案のページ・枠・商品ID](../examples/planning-placements.csv)
@@ -52,7 +52,7 @@
 
 ## Photoshop実機の確認手順
 
-以下は公開サンプルだけを使う確認手順です。実施済みの結果ではありません。Photoshopの製品版を起動できる環境で、新しい作業フォルダーを使います。スクリプトは同梱の補助ファイルと同じフォルダーに置いたまま実行してください。
+以下は付属のサンプルで試せるPhotoshop実機の検証手順です。実機検証は未実施です。新しい作業フォルダーを使ってください。スクリプトは同梱の補助ファイルと同じフォルダーに置いたまま実行してください。
 
 1. リポジトリのルートから `python3 scripts/collect-images.py collect examples/image-search.csv examples/image-library catalog-assets --apply` を実行します。WindowsでPythonランチャーを使う場合は `python3` を `py -3` に置き換えます。入力はサンプルCSV、出力は `P2/product1.png`（横長）、`P2/product2.png`（縦長）、`P3/product1.png`（正方形）です。以下ではP2を使います。
 2. Photoshopの「ファイル → スクリプト → その他のスクリプト」から `scripts/batch-image-variants.jsx` を実行します。入力を `catalog-assets/P2`、出力先を新しい作業フォルダーにして、`resize` を選び、任意の幅を入力します。指定した幅のPNGが2枚、`catalog-resize` にできれば合格です。`crop-right` を試す場合は、幅と保持する割合を任意に指定し、右側だけが残ることを確認します。
